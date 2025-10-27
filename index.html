@@ -1,0 +1,307 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mounisha Tailoring & Beauty Parlour</title>
+  <meta name="description" content="Mounisha Tailoring and Beauty Parlour — Custom stitching, alterations, bridal & beauty services. Open 9am - 9pm, 6 days a week." />
+  <style>
+    :root{--accent:#c33d6b;--accent-dark:#9b2b4f;--muted:#666;--bg:#fff7fb;--card:#ffffff;font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fff 0%,#fff7fb 100%);color:#222}
+    header{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:10px;background:white;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:14px;font-weight:600}
+    .hero{padding:36px 20px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:center}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(60,40,60,0.06)}
+    .hours{display:flex;flex-direction:column;gap:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px}
+    .service{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fffaf3);border:1px solid rgba(200,150,170,0.08)}
+    .service h3{margin:6px 0}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+    form .row{display:flex;gap:10px;margin-bottom:10px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+    label{font-size:13px;color:var(--muted)}
+    .muted{color:var(--muted);font-size:13px}
+    footer{padding:18px 20px;background:#fff;border-top:1px solid #eee;margin-top:20px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){nav{display:none}.services{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:12px}.gallery img{height:100px}}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .18s}
+    .modal.show{visibility:visible;opacity:1}
+    .modal .inner{max-width:900px;width:100%;background:white;border-radius:10px;padding:12px}
+    .modal img{width:100%;height:auto;border-radius:8px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+    .info{background:linear-gradient(180deg,#fff,#fffefc);padding:12px;border-radius:10px}
+    @media (max-width:900px){.info-grid{grid-template-columns:repeat(2,1fr)}}@media (max-width:520px){.info-grid{grid-template-columns:1fr}}
+    .testimonial{padding:12px;border-radius:10px;background:#fffefb;border:1px solid rgba(0,0,0,0.03)}
+  </style>
+  <!-- External scripts for EmailJS & Razorpay (payment); EmailJS used to email form data without server -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script> (function(){ emailjs.init('YOUR_EMAILJS_USER_ID'); })(); </script>
+  <!-- Razorpay checkout script (for payments) - replace key in JS when using -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">M</div>
+      <div>
+        <div style="font-weight:800">Mounisha Tailoring & Beauty Parlour</div>
+        <div style="font-size:13px;opacity:0.9">Custom stitching • Bridal • Beauty Care</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>  <section class="hero">
+    <div>
+      <h1>Beautiful, custom-fitted garments and caring beauty services.</h1>
+      <p>Open 9:00 AM — 9:00 PM, Monday to Saturday. Reliable fittings, careful finishes and friendly service. Book your slot now.</p><div class="info-grid">
+    <div class="info card">
+      <strong>Timings</strong>
+      <div class="muted">9:00 AM - 9:00 PM</div>
+      <div class="muted">Working days: 6 (Mon–Sat)</div>
+    </div>
+    <div class="info card">
+      <strong>Location</strong>
+      <div class="muted">(Add your shop address here)</div>
+      <a class="muted" href="https://maps.google.com" target="_blank">Open in Google Maps</a>
+    </div>
+    <div class="info card">
+      <strong>Contact</strong>
+      <div class="muted">Phone / WhatsApp: +91-XXXXXXXXXX</div>
+      <a class="btn" href="tel:+911234567890">Call Now</a>
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px">Our Services</h3>
+  <div class="services">
+    <div class="service"><strong>Custom Stitching</strong><div class="muted">Saree blouses, lehengas, suits, kurtis, shirts.</div></div>
+    <div class="service"><strong>Alterations & Repairs</strong><div class="muted">Quick turnarounds for size adjustments & repairs.</div></div>
+    <div class="service"><strong>Bridal & Party Wear</strong><div class="muted">Bespoke bridal fittings & detailed finishing.</div></div>
+    <div class="service"><strong>Embroidery & Design</strong><div class="muted">Hand & machine embroidery, embellishments.</div></div>
+    <div class="service"><strong>Beauty Services</strong><div class="muted">Facials, bridal makeup, hair styling, mehndi.</div></div>
+    <div class="service"><strong>Kids & Menswear</strong><div class="muted">Casual & formal tailoring for all ages.</div></div>
+  </div>
+
+</div>
+
+<aside>
+  <div class="card" id="booking">
+    <h3>Book an Appointment</h3>
+    <!-- Booking form now sends: 1) Email via EmailJS  2) POST to Google Apps Script endpoint (Google Sheet)  3) stores in localStorage as fallback -->
+    <form id="bookingForm">
+      <div class="row"><div style="flex:1"><label>Name</label><input required id="name"/></div></div>
+      <div class="row"><div style="flex:1"><label>Phone (WhatsApp)</label><input required id="phone"/></div></div>
+      <div class="row"><div style="flex:1"><label>Service</label><select id="service"><option>Custom Stitching</option><option>Alteration</option><option>Bridal Fitting</option><option>Beauty Service</option><option>Consultation</option></select></div></div>
+      <div class="row"><div style="flex:1"><label>Date</label><input type="date" id="date"/></div></div>
+      <div class="row"><div style="flex:1"><label>Time</label><input type="time" id="time"/></div></div>
+      <div class="row"><div style="flex:1"><label>Notes</label><textarea id="notes" rows="3"></textarea></div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" type="submit">Request Booking</button>
+        <a class="btn" id="whatsappBtn" href="#">WhatsApp</a>
+      </div>
+      <p id="bookMsg" class="muted" style="margin-top:8px"></p>
+    </form>
+  </div>
+
+  <div style="height:18px"></div>
+  <div class="card">
+    <h4>Special Offer</h4>
+    <p class="muted">Festival Discount: 15% off on bridal stitching (limited slots).</p>
+    <div style="margin-top:10px"><button class="btn" id="payNow">Pay Advance (₹)</button></div>
+  </div>
+</aside>
+
+  </section>  <section id="gallery">
+    <h2 style="padding:0 20px">Gallery</h2>
+    <div class="gallery card" style="margin:10px 20px">
+      <!-- Replace the src values with your actual images -->
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55a48?q=80&w=800&auto=format&fit=crop" alt="sample1" data-full="https://images.unsplash.com/photo-1543163521-1bf539c55a48?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1520975915883-1f3ffbd3f5c2?q=80&w=800&auto=format&fit=crop" alt="sample2" data-full="https://images.unsplash.com/photo-1520975915883-1f3ffbd3f5c2?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=800&auto=format&fit=crop" alt="sample3" data-full="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1520975921507-3a0f6a55f1b0?q=80&w=800&auto=format&fit=crop" alt="sample4" data-full="https://images.unsplash.com/photo-1520975921507-3a0f6a55f1b0?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1533646968-6d3b2e6c6a7b?q=80&w=800&auto=format&fit=crop" alt="sample5" data-full="https://images.unsplash.com/photo-1533646968-6d3b2e6c6a7b?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="sample6" data-full="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1549202810-1c2a5b8b0c6a?q=80&w=800&auto=format&fit=crop" alt="sample7" data-full="https://images.unsplash.com/photo-1549202810-1c2a5b8b0c6a?q=80&w=1400&auto=format&fit=crop"/>
+      <img src="https://images.unsplash.com/photo-1520975915883-1f3ffbd3f5c2?q=80&w=800&auto=format&fit=crop" alt="sample8" data-full="https://images.unsplash.com/photo-1520975915883-1f3ffbd3f5c2?q=80&w=1400&auto=format&fit=crop"/>
+    </div>
+  </section>  <div class="modal" id="modal"><div class="inner"><img id="modalImg" src="" alt=""/><div style="text-align:right;margin-top:8px"><button id="closeModal" class="btn">Close</button></div></div></div>  <section style="padding:18px 20px">
+    <h3>Testimonials</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+      <div class="testimonial card">"Beautiful stitching and quick service. Highly recommend!" — Ananya</div>
+      <div class="testimonial card">"Mounisha did my bridal blouse — perfect fit and finish." — Sangeeta</div>
+      <div class="testimonial card">"Friendly staff and lovely salon. My go-to place." — Priya</div>
+    </div>
+  </section>  <section id="contact" style="padding:18px 20px">
+    <h3>Contact & Location</h3>
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px">
+      <div class="card">
+        <p><strong>Address:</strong> Add your shop address here</p>
+        <p><strong>Phone / WhatsApp:</strong> +91-XXXXXXXXXX</p>
+        <p><strong>Working Hours:</strong> 9:00 AM - 9:00 PM (Mon–Sat)</p>
+        <p><strong>Email:</strong> mounisha@example.com</p>
+        <div style="margin-top:10px"><iframe style="width:100%;height:220px;border:0;border-radius:8px" loading="lazy" src="https://maps.google.com/maps?q=india&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe></div>
+      </div><div class="card">
+    <h4>Quick Message</h4>
+    <form id="contactForm">
+      <label>Name</label><input id="cname"/>
+      <label>Phone</label><input id="cphone"/>
+      <label>Message</label><textarea id="cmsg"></textarea>
+      <div style="margin-top:8px"><button class="btn" type="button" id="sendMsg">Send</button></div>
+      <p id="cmsgInfo" class="muted"></p>
+    </form>
+  </div>
+</div>
+
+  </section>  <footer>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div>© <strong>Mounisha Tailoring & Beauty Parlour</strong> — Open 9am–9pm (Mon–Sat)</div>
+      <div style="font-size:13px;color:var(--muted)">Made with ❤ • Call: +91-XXXXXXXXXX</div>
+    </div>
+  </footer>  <script>
+    // --- Gallery modal ---
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    document.querySelectorAll('.gallery img').forEach(img=>{img.addEventListener('click',()=>{modal.classList.add('show');modalImg.src = img.dataset.full || img.src;})});
+    document.getElementById('closeModal').addEventListener('click',()=>{modal.classList.remove('show')});
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) modal.classList.remove('show')});
+
+    // --- Pre-fill today's date ---
+    const dateInput = document.getElementById('date'); if(dateInput){ const today = new Date(); const yyyy = today.getFullYear(); const mm = String(today.getMonth()+1).padStart(2,'0'); const dd = String(today.getDate()).padStart(2,'0'); dateInput.value = ${yyyy}-${mm}-${dd}; }
+
+    // --- Booking form: EmailJS + Google Sheets (Apps Script) + localStorage fallback ---
+    const bookingForm = document.getElementById('bookingForm');
+    const BOOKING_SHEET_URL = 'https://script.google.com/macros/s/YOUR_GOOGLE_APPS_SCRIPT_ID/exec'; // <-- replace with your Apps Script Web App URL
+
+    bookingForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        name:document.getElementById('name').value.trim(),
+        phone:document.getElementById('phone').value.trim(),
+        service:document.getElementById('service').value,
+        date:document.getElementById('date').value,
+        time:document.getElementById('time').value,
+        notes:document.getElementById('notes').value.trim(),
+        createdAt:new Date().toISOString()
+      };
+
+      // 1) Save to Google Sheets via Apps Script
+      fetch(BOOKING_SHEET_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) })
+        .then(r=>r.json())
+        .then(res=>{ console.log('Sheet response',res); })
+        .catch(err=>{ console.warn('Failed to post to Google Sheets (check URL)',err); });
+
+      // 2) Send email via EmailJS (client-side)
+      // Make sure to create an EmailJS service and template and replace the IDs below
+      const emailParams = {
+        to_name: 'Mounisha',
+        from_name: data.name,
+        phone: data.phone,
+        service: data.service,
+        date: data.date,
+        time: data.time,
+        notes: data.notes
+      };
+      emailjs.send('YOUR_EMAILJS_SERVICE_ID','YOUR_EMAILJS_TEMPLATE_ID', emailParams)
+        .then(()=>{ console.log('Email sent via EmailJS'); })
+        .catch(e=>{ console.warn('EmailJS send failed', e); });
+
+      // 3) localStorage fallback
+      const existing = JSON.parse(localStorage.getItem('mounisha_bookings')||'[]'); existing.push(data); localStorage.setItem('mounisha_bookings', JSON.stringify(existing));
+
+      document.getElementById('bookMsg').textContent = 'Booking request received. We will contact you to confirm.';
+      this.reset();
+
+      // WhatsApp prefilled message (opens chat with the shop if number is set)
+      const waBtn = document.getElementById('whatsappBtn');
+      const waText = encodeURIComponent(Hello Mounisha, I am ${data.name}. I want to book ${data.service} on ${data.date} at ${data.time}. Phone: ${data.phone});
+      waBtn.href = https://wa.me/91${data.phone.replace(/[^0-9]/g,'')}?text=${waText};
+    });
+
+    // --- Contact form: same pipeline ---
+    document.getElementById('sendMsg').addEventListener('click',()=>{
+      const name = document.getElementById('cname').value.trim();
+      const phone = document.getElementById('cphone').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      if(!name || !phone || !msg){document.getElementById('cmsgInfo').textContent='Please fill all fields.';return}
+      const payload = {name,phone,msg,createdAt:new Date().toISOString()};
+
+      // Post to same Apps Script (you can create a separate endpoint or send an action flag)
+      fetch(BOOKING_SHEET_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...payload, type:'contact'}) })
+        .then(r=>r.json()).then(()=>{}).catch(()=>{});
+
+      // EmailJS for contact messages
+      emailjs.send('YOUR_EMAILJS_SERVICE_ID','YOUR_EMAILJS_CONTACT_TEMPLATE_ID', payload).catch(()=>{});
+
+      const store = JSON.parse(localStorage.getItem('mounisha_contacts')||'[]'); store.push(payload); localStorage.setItem('mounisha_contacts', JSON.stringify(store));
+      document.getElementById('cmsgInfo').textContent = 'Message received. We will reach you shortly.'; document.getElementById('contactForm').reset();
+    });
+
+    // --- Razorpay payment (advance payment example) ---
+    document.getElementById('payNow').addEventListener('click', ()=>{
+      const options = {
+        key: 'YOUR_RAZORPAY_KEY_ID', // Enter the Key ID generated from Razorpay Dashboard
+        amount: 50000, // amount in paise; e.g., 50000 = ₹500. Change as needed.
+        currency: 'INR',
+        name: 'Mounisha Tailoring',
+        description: 'Advance payment',
+        handler: function (response){
+          alert('Payment successful. Payment ID: ' + response.razorpay_payment_id);
+          // Here you might want to record the payment on your server or Apps Script
+        },
+        prefill: { name: '', contact: '' },
+        theme: { color: '#c33d6b' }
+      };
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+
+    // --- Hosting notes: GitHub Pages ---
+    // 1) Create a new GitHub repository and push this HTML file as index.html
+    // 2) In repo settings -> Pages -> Source: main branch / root -> Save
+    // 3) Your site will be available at https://<yourusername>.github.io/<repo>
+
+    // --- Apps Script (Google Sheets) quick guide ---
+    /*
+      1) Create a new Google Sheet.
+      2) Tools -> Script editor -> paste Apps Script below and Save.
+      3) Deploy -> New deployment -> select "Web app" -> Execute as: Me, Who has access: Anyone -> Deploy.
+      4) Copy the Web App URL and paste into BOOKING_SHEET_URL above.
+
+      Sample Apps Script code (paste into editor):
+      function doPost(e){
+        try{
+          var ss = SpreadsheetApp.openById('YOUR_SHEET_ID'); // or SpreadsheetApp.getActive()
+          var sheet = ss.getSheetByName('Bookings') || ss.insertSheet('Bookings');
+          var data = JSON.parse(e.postData.contents);
+          if(data.type==='contact'){
+            sheet = ss.getSheetByName('Contacts') || ss.insertSheet('Contacts');
+            sheet.appendRow([new Date(), data.name, data.phone, data.msg]);
+            return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+          }
+          sheet.appendRow([new Date(), data.name, data.phone, data.service, data.date, data.time, data.notes]);
+          return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+        }catch(err){
+          return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()})).setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+    */
+
+    // --- Final notes: replace placeholder IDs ---
+    // Replace the following placeholders when you are ready:
+    //  - emailjs.init() user id, YOUR_EMAILJS_SERVICE_ID, YOUR_EMAILJS_TEMPLATE_ID, YOUR_EMAILJS_CONTACT_TEMPLATE_ID
+    //  - BOOKING_SHEET_URL with your Apps Script web app URL
+    //  - YOUR_RAZORPAY_KEY_ID for payments
+    // After replacing, open index.html in a browser and test booking & contact flows.
+  </script></body>
+</html>
